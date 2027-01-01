@@ -128,6 +128,28 @@
     greeting.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   }
 
+  /* ---------- Hero dashboard pipeline (decorative cycle) ---------- */
+  var dashStatus = document.getElementById('dashStatus');
+  var dashSteps = document.querySelectorAll('.dash-step');
+  var dashRoles = document.querySelectorAll('.dash-role');
+  if (dashStatus && !prefersReduced && dashSteps.length) {
+    var phases = [
+      { text: 'Planning the screens', role: 0 },
+      { text: 'Designing the components', role: 1 },
+      { text: 'Building the UI and API', role: 2 },
+      { text: 'Running 48 checks', role: 3 },
+      { text: 'Preview is live', role: 3 }
+    ];
+    var phase = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      phase = (phase + 1) % phases.length;
+      dashStatus.textContent = phases[phase].text;
+      dashSteps.forEach(function (step, i) { step.classList.toggle('is-active', i === phase); });
+      dashRoles.forEach(function (role, i) { role.classList.toggle('is-active', i === phases[phase].role); });
+    }, 2800);
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
