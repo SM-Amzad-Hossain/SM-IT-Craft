@@ -1,6 +1,6 @@
 # SM-IT-Craft
 
-A small senior studio building PHP, WordPress, WooCommerce and Shopify websites, e-commerce stores, and Android applications. This repository is the studio website: a single-page, dependency-free static site modeled on the structure of [obliquecode.com](https://obliquecode.com/).
+A small senior studio building PHP, WordPress, WooCommerce and Shopify websites, e-commerce stores, and Android applications. This repository is the studio website: a single-page, dependency-free static site modeled on the homepage and navbar of [obliquecode.com](https://obliquecode.com/): two-row header (brand + email/status strip, then Services / Work / Open Source / Journal / Studio), hero with build-pipeline dashboard, services, work, open-source lab, process trail, studio, journal, FAQ, and a closing conversation CTA with brief form.
 
 ## Stack
 
@@ -13,8 +13,9 @@ A small senior studio building PHP, WordPress, WooCommerce and Shopify websites,
 ```
 index.html      Page markup, SEO meta, JSON-LD structured data, CSP
 css/style.css   Design system (semantic tokens, mobile-first, reduced-motion)
-js/main.js      Menu, accordion, scroll reveal, form validation, CWV monitoring
-favicon.svg     Site icon
+js/main.js      Menu, accordion, scroll reveal, hero dashboard cycle, form validation, CWV monitoring
+favicon.png      Site icon (brand logo mark)
+assets/           Brand logo (full logo + header mark, transparent PNG)
 robots.txt      Crawler rules
 sitemap.xml     Sitemap
 llms.txt        AI-crawler summary (GEO)
@@ -41,7 +42,7 @@ python3 -m http.server 8000
 ## Test
 
 ```bash
-python3 tests/run_tests.py          # 70 static checks: structure, SEO, security, a11y, performance
+python3 tests/run_tests.py          # 74 static checks: structure, SEO, security, a11y, performance
 cd tests && npm i jsdom && node smoke.js   # 23 runtime checks: menu, accordion, form, honeypot
 ```
 
