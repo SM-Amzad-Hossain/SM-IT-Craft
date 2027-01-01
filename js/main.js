@@ -243,36 +243,53 @@
         const hour = new Date().getHours();
         greeting.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
     }
-    const dashStatus = document.getElementById('dashStatus');
-    const dashSteps = document.querySelectorAll('.dash-step');
-    const dashRoles = document.querySelectorAll('.dash-role');
-    const floatCursor = document.getElementById('floatCursor');
-    const floatCursorLabel = document.getElementById('floatCursorLabel');
-    if (dashStatus && !prefersReduced && dashSteps.length) {
-        const phases = [
-            { text: 'Planning the screens', role: 0, label: 'Planner', color: '#5236e2', x: '16%', y: '34%' },
-            { text: 'Designing the components', role: 1, label: 'Designer', color: '#d97706', x: '78%', y: '28%' },
-            { text: 'Building the UI and API', role: 2, label: 'Builder', color: '#2563eb', x: '58%', y: '58%' },
-            { text: 'Running 48 checks', role: 3, label: 'Tester', color: '#16a34a', x: '44%', y: '52%' },
-            { text: 'Preview is live', role: 3, label: 'Live', color: '#16a34a', x: '86%', y: '72%' },
-        ];
-        let phase = 0;
-        window.setInterval(() => {
-            if (document.hidden)
-                return;
-            phase = (phase + 1) % phases.length;
-            const current = phases[phase];
-            dashStatus.textContent = current.text;
-            dashSteps.forEach((step, i) => step.classList.toggle('is-active', i === phase));
-            dashRoles.forEach((role, i) => role.classList.toggle('is-active', i === current.role));
-            if (floatCursor && floatCursorLabel) {
-                floatCursor.style.setProperty('--cx', current.x);
-                floatCursor.style.setProperty('--cy', current.y);
-                floatCursor.style.color = current.color;
-                floatCursorLabel.style.setProperty('--cursor-bg', current.color);
-                floatCursorLabel.textContent = current.label;
-            }
-        }, 2800);
+    const techStrip = document.getElementById('techStrip');
+    const techToggle = document.getElementById('techToggle');
+    if (techStrip && techToggle) {
+        techToggle.addEventListener('click', () => {
+            const paused = techStrip.classList.toggle('is-paused');
+            techToggle.setAttribute('aria-pressed', String(paused));
+            techToggle.setAttribute('aria-label', paused ? 'Resume technology logo scrolling' : 'Pause technology logo scrolling');
+            techToggle.title = paused ? 'Resume logo scrolling' : 'Pause logo scrolling';
+        });
+    }
+    const consentPopup = document.getElementById('consentPopup');
+    const consentNo = document.getElementById('consentNo');
+    const consentYes = document.getElementById('consentYes');
+    const CONSENT_KEY = 'sm_it_craft_consent';
+    function closeConsent(choice) {
+        try {
+            window.localStorage.setItem(CONSENT_KEY, choice);
+        }
+        catch {
+        }
+        if (!consentPopup)
+            return;
+        consentPopup.classList.remove('is-visible');
+        window.setTimeout(() => {
+            consentPopup.hidden = true;
+        }, 360);
+    }
+    if (consentPopup) {
+        let saved = null;
+        try {
+            saved = window.localStorage.getItem(CONSENT_KEY);
+        }
+        catch {
+            saved = null;
+        }
+        if (!saved) {
+            window.setTimeout(() => {
+                consentPopup.hidden = false;
+                window.requestAnimationFrame(() => consentPopup.classList.add('is-visible'));
+            }, 700);
+        }
+        consentNo?.addEventListener('click', () => closeConsent('declined'));
+        consentYes?.addEventListener('click', () => closeConsent('accepted'));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !consentPopup.hidden)
+                closeConsent('declined');
+        });
     }
     const yearEl = document.getElementById('year');
     if (yearEl)

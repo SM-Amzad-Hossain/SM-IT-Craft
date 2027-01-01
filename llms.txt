@@ -4,7 +4,7 @@
 
 ## About
 
-SM-IT-Craft is a four-person team of senior designers and engineers: Nurul Anam (Founder & Lead Engineer), Md. Rasheduzzaman (Senior Commerce Engineer), Md. Omar Faruk (Lead UI/UX Designer), and Md. Amzad Hossain (Senior Frontend Engineer).
+SM-IT-Craft is a four-person team of senior designers and engineers: S.M. Amzad Hossain (Founder & Lead Engineer), Md. Rasheduzzaman (Senior Commerce Engineer), Md. Omar Faruk (Lead UI/UX Designer), and Nurul Anam (Senior Software Engineer).
 
 ## Services
 
