@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="A small senior studio building fast websites, custom web apps, and WordPress stores.">
 
   <!-- Security: Content Security Policy (mirrored in _headers for production hosts) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
@@ -111,17 +111,50 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ Header (obliquecode.com layout: collapsible utility strip + animated nav row) ============ -->
+  <!-- ============ Floating Pill Header (obliquecode.com style) ============ -->
   <header class="site-header" id="siteHeader">
-    <div class="header-top-wrap">
-      <div class="container header-top">
+    <div class="container header-outer">
+      <div class="header-pill">
         <a class="brand" href="#top" aria-label="SM-IT-Craft — home">
-          <img class="brand-logo" src="assets/logo-mark.png" alt="" width="220" height="169">
-          <span class="brand-name">SM-IT-Craft</span>
+          <svg class="brand-svg" viewBox="0 0 233 261" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="smGradTop" x1="57" y1="1" x2="180" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4f5"/><stop offset="55%" stop-color="#0891b2"/><stop offset="100%" stop-color="#1f5673"/></linearGradient>
+              <linearGradient id="smGradCyan" x1="4" y1="43" x2="175" y2="252" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#06d6f5"/><stop offset="48%" stop-color="#0d8db0"/><stop offset="100%" stop-color="#1d4e6b"/></linearGradient>
+              <linearGradient id="smGradM" x1="102" y1="48" x2="228" y2="209" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#18cbe8"/><stop offset="55%" stop-color="#1e6c8c"/><stop offset="100%" stop-color="#255670"/></linearGradient>
+              <linearGradient id="smGradOrange" x1="4" y1="131" x2="41" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff9f1c"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+            </defs>
+            <g class="logo-part logo-part--s-top">
+              <path fill-rule="evenodd" d="M112,1L121,1L123,2L124,4L126,4L128,5L130,6L132,7L133,9L135,9L137,10L138,12L140,12L142,13L144,14L145,16L147,16L149,17L151,18L152,20L154,20L156,21L158,22L159,24L161,24L163,25L165,26L166,28L168,28L170,29L171,31L173,31L174,33L176,33L178,34L180,35L181,38L179,38L178,40L176,40L174,41L173,43L171,43L169,44L167,45L166,47L164,47L162,48L160,49L159,51L157,51L155,52L154,54L152,54L150,55L149,57L146,57L144,56L143,54L141,54L139,53L138,51L136,51L134,50L132,49L131,47L129,47L128,45L126,45L126,43L128,43L129,41L131,40L132,38L136,37L138,36L139,34L141,33L146,32L146,30L148,30L150,31L149,29L152,28L149,27L147,28L145,29L141,28L140,30L138,30L136,30L134,30L132,31L129,32L127,33L126,35L124,35L121,36L120,38L118,38L116,39L114,40L113,42L111,42L109,43L108,45L106,45L104,46L102,47L100,48L98,49L99,41L97,41L98,39L96,38L95,41L93,42L92,47L93,49L91,49L91,51L93,51L91,52L90,58L89,70L90,78L91,82L92,86L93,89L94,91L95,94L96,96L97,98L98,100L100,101L100,103L98,103L96,102L95,100L93,100L91,99L89,98L87,97L85,96L84,94L82,94L81,92L79,92L77,91L75,90L74,88L72,88L70,87L69,85L67,85L65,84L63,83L61,82L60,79L58,78L58,75L57,37L58,35L59,33L60,31L63,30L64,28L66,28L67,26L69,26L71,25L73,24L75,23L76,21L79,20L80,18L82,18L84,17L86,16L88,15L89,13L92,13L93,11L95,11L97,10L98,8L100,8L102,7L104,6L105,4L107,4L109,3L112,2Z" fill="url(#smGradTop)"/>
+            </g>
+            <g class="logo-part logo-part--s-main">
+              <path fill-rule="evenodd" d="M39,43L41,43L41,77L40,82L38,82L36,81L34,80L33,78L31,78L30,76L28,76L27,74L25,73L24,71L23,69L22,67L20,66L20,64L19,62L17,62L16,64L16,71L17,73L19,74L21,75L22,77L25,78L26,80L28,80L30,81L31,83L33,83L35,84L36,86L38,86L39,88L41,88L43,89L44,91L47,91L48,93L50,93L52,94L53,96L55,96L56,98L58,98L60,99L61,101L63,101L65,102L67,103L68,105L70,105L72,106L74,107L76,108L77,110L79,110L81,111L82,113L84,113L86,114L87,116L89,116L91,117L92,119L94,119L96,120L98,121L99,123L101,123L103,124L105,125L106,127L108,127L110,128L111,130L113,130L115,131L117,132L118,134L120,134L122,135L124,136L126,137L128,138L129,140L131,140L133,141L134,143L136,143L138,144L140,145L142,146L143,148L145,148L146,150L148,150L150,151L152,152L154,153L155,155L157,155L159,156L160,158L162,158L164,159L166,160L168,161L169,163L171,164L172,166L174,167L174,169L175,172L176,216L175,218L174,220L173,222L171,223L170,225L168,225L166,226L165,228L163,228L161,229L160,231L158,231L156,232L154,233L153,235L150,236L149,238L146,238L145,240L142,240L141,242L139,242L138,244L136,244L134,245L132,246L130,247L128,248L127,250L125,250L123,251L119,252L114,253L111,252L109,251L107,250L105,249L103,248L102,246L100,246L98,245L97,243L95,243L93,242L91,241L89,240L88,238L86,238L85,236L83,236L81,235L80,233L78,233L76,232L74,231L73,229L71,229L69,228L68,226L66,226L64,225L62,224L61,222L59,221L58,219L57,181L60,181L62,182L63,184L65,184L67,185L69,186L70,188L72,188L74,189L76,190L77,192L79,192L81,193L82,195L84,195L86,196L88,197L89,199L91,199L93,200L94,202L96,202L98,203L99,205L101,205L103,206L104,208L106,208L107,210L105,211L103,212L101,213L100,215L98,215L97,217L95,217L94,219L92,219L90,220L87,221L83,222L76,223L75,225L91,226L94,225L96,224L99,223L103,222L105,221L107,220L109,219L109,217L111,217L114,216L116,215L118,214L120,213L121,211L123,211L125,210L126,208L128,208L130,207L132,206L135,205L136,203L138,203L140,202L142,201L142,199L143,189L141,189L140,187L138,187L136,186L135,184L133,184L131,183L129,182L127,181L125,180L123,179L121,178L120,176L118,176L116,175L114,174L113,172L111,172L109,171L107,170L105,169L103,168L102,166L100,166L98,165L96,164L95,162L93,162L91,161L89,160L88,158L86,158L84,157L82,156L80,155L79,153L77,153L75,152L73,151L72,149L70,149L68,148L67,146L64,146L63,144L61,144L59,143L58,141L56,141L54,140L52,139L50,138L49,136L47,136L45,135L44,133L42,133L40,132L38,131L37,129L35,129L33,128L31,127L29,126L27,125L26,123L24,123L22,122L21,120L19,120L17,119L16,117L14,117L12,116L11,114L9,114L8,111L6,110L6,108L5,105L4,70L5,67L6,65L7,63L9,62L10,60L12,59L14,58L16,57L18,56L20,55L22,54L24,53L25,51L27,51L28,49L30,49L32,48L34,47L36,46L37,44L39,44ZM135,208L136,210L135,212L137,213L137,211L137,208Z" fill="url(#smGradCyan)"/>
+            </g>
+            <g class="logo-part logo-part--m-main">
+              <path fill-rule="evenodd" d="M196,48L202,48L205,49L207,50L209,51L210,53L212,53L214,54L216,55L218,56L219,58L221,58L222,60L224,61L225,64L227,65L227,67L228,70L229,72L228,74L229,76L228,82L229,85L228,87L229,89L228,94L227,97L225,98L223,99L224,101L226,102L226,98L227,114L228,186L227,188L226,190L224,191L224,193L222,193L221,195L218,196L216,197L215,199L213,199L211,200L209,201L208,203L206,203L204,204L202,205L201,207L199,207L197,208L195,209L192,210L192,121L193,106L195,106L196,104L198,103L200,102L200,93L196,94L195,96L196,98L193,99L193,97L192,95L190,95L189,97L187,97L185,98L183,99L181,100L180,102L178,102L176,103L174,104L173,106L171,106L169,107L168,109L166,109L164,110L162,111L160,112L158,113L157,115L155,115L153,116L151,117L150,119L148,119L146,120L145,122L143,122L141,123L139,124L137,125L135,124L134,122L132,122L130,121L128,120L127,118L125,118L123,117L121,116L119,115L117,114L116,112L114,112L112,111L111,109L109,109L108,107L106,107L104,106L102,105L102,103L105,102L106,100L108,100L110,99L111,97L113,97L115,96L116,94L118,94L120,93L121,91L123,91L125,90L126,88L128,88L130,87L132,86L133,84L135,84L137,83L138,81L140,81L142,80L143,78L145,78L147,77L149,76L151,75L152,73L154,73L156,72L157,70L159,70L160,68L162,68L164,67L165,65L167,65L169,64L171,63L173,62L174,60L176,60L178,59L180,58L181,56L183,56L184,54L186,54L187,52L189,52L191,51L193,50L196,49ZM217,84L216,103L219,102L222,102L222,95L223,93L224,91L226,92L226,89L224,89L223,87L221,86L219,85ZM208,85L206,86L205,88L204,96L204,99L207,99L210,98L212,97L212,85Z" fill="url(#smGradM)"/>
+            </g>
+            <g class="logo-part logo-part--badge">
+              <path fill-rule="evenodd" d="M5,131L8,131L10,132L12,133L13,135L15,135L17,136L19,137L21,138L22,140L24,140L26,141L27,143L29,143L31,144L33,145L34,147L36,147L38,148L39,150L41,150L41,152L42,154L41,168L42,171L41,173L42,180L41,204L42,208L41,210L39,211L36,210L34,209L33,207L31,207L29,206L27,205L26,203L24,203L23,201L21,201L19,200L17,199L15,198L14,196L12,196L11,194L9,194L8,191L6,190L6,188L5,185L4,132Z" fill="url(#smGradOrange)"/>
+              <path d="M15,158 L22,150 L29,165 M14,169 L30,177 M15,180 L22,193 L29,187" stroke="#3b240c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </svg>
         </a>
-        <div class="header-utility">
-          <a class="header-email" href="mailto:hello@sm-it-craft.com">hello@sm-it-craft.com</a>
-          <span class="header-status"><span class="live-dot" aria-hidden="true"></span>Fully remote. Building everywhere.</span>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+          <ul class="nav-list">
+            <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
+            <li><a class="nav-link" href="#services">Services</a></li>
+            <li><a class="nav-link" href="#work">Our work</a></li>
+            <li><a class="nav-link" href="#lab">Lab</a></li>
+            <li><a class="nav-link" href="#journal">Journal</a></li>
+            <li><a class="nav-link" href="#studio">The studio</a></li>
+            <li class="nav-cta"><a class="btn btn-primary" href="#contact">Let&rsquo;s talk</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-primary btn-sm header-cta" href="#contact">Let&rsquo;s talk
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
           <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
             <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -130,58 +163,37 @@
       </div>
     </div>
 
-    <div class="container header-main">
-      <a class="brand brand-compact" href="#top" aria-label="SM-IT-Craft — home">
-        <img class="brand-logo" src="assets/logo-mark.png" alt="" width="220" height="169">
-        <span class="brand-name">SM-IT-Craft</span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="Primary">
-        <ul class="nav-list">
-          <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
-          <li><a class="nav-link" href="#services">Services</a></li>
-          <li><a class="nav-link" href="#work">Work</a></li>
-          <li><a class="nav-link" href="#lab">Open Source</a></li>
-          <li><a class="nav-link" href="#journal">Journal</a></li>
-          <li><a class="nav-link" href="#studio">Studio</a></li>
-          <li class="nav-cta"><a class="btn btn-primary" href="#contact">Start a project</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn-primary header-cta" href="#contact">Start a project</a>
-    </div>
-
     <div class="scroll-progress" aria-hidden="true">
       <span class="scroll-progress-bar"></span>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============ Hero ============ -->
+    <!-- ============ Hero (Centered obliquecode.com layout + showcase) ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow reveal">A small studio for your next big thing</p>
-          <h1 id="hero-title" class="reveal" style="--d:.05s">Websites and web apps, built around <em>the way you work.</em></h1>
-          <p class="lead reveal" style="--d:.1s">We&rsquo;re a four-person web design and development studio. We build Laravel applications for teams managing work across spreadsheets and WordPress websites for businesses that need more than a contact form.</p>
-          <div class="hero-ctas reveal" style="--d:.15s">
-            <a class="btn btn-primary" href="#contact">Tell us about your project
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="#work">Explore our projects</a>
-          </div>
-          <div class="hero-meta reveal" style="--d:.2s">
-            <span class="avatar-stack" aria-hidden="true"><span>NA</span><span>MR</span><span>MO</span><span>MA</span></span>
-            <p>Independent since 2021. <strong>Working remotely, worldwide.</strong></p>
-          </div>
+      <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="container hero-centered">
+        <p class="eyebrow reveal">A small studio for your next big thing</p>
+        <h1 id="hero-title" class="reveal" style="--d:.05s">Websites and web apps,<br>built around <em>the way you work.</em></h1>
+        <p class="lead reveal" style="--d:.1s">We&rsquo;re a four-person web design and development studio. We build <a class="lead-link" href="#services">Laravel applications</a> for teams managing work across spreadsheets and <a class="lead-link" href="#services">WordPress websites</a> for businesses that need more than a contact form.</p>
+        <div class="hero-ctas reveal" style="--d:.15s">
+          <a class="btn btn-primary" href="#contact">Tell us about your project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-dark" href="#work">Explore our projects
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+        <div class="hero-meta reveal" style="--d:.2s">
+          <span class="avatar-stack" aria-hidden="true"><span>NA</span><span>MR</span><span>MO</span><span>MA</span></span>
+          <p>Independent since 2021.<br><strong>Working remotely, worldwide.</strong></p>
         </div>
 
-        <div class="hero-visual reveal" style="--d:.15s">
-          <div class="dash" role="img" aria-label="Preview of a client dashboard showing weekly signups, active users, and uptime">
-            <div class="dash-bar" aria-hidden="true">
-              <span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span>
-              <span class="dash-url">your-next-app.dev</span>
-              <span class="dash-live"><span class="live-dot"></span>Live</span>
-            </div>
-            <div class="dash-body" aria-hidden="true">
+        <div class="hero-showcase reveal" style="--d:.25s">
+          <div class="showcase-frame" id="showcaseFrame" role="img" aria-label="Interactive preview of a client build showing steps, weekly signups, active users, uptime, and a live role cursor">
+            <!-- Left floating steps card -->
+            <div class="showcase-steps-card" aria-hidden="true">
+              <p class="showcase-steps-title"><span class="live-dot"></span>Your next app</p>
               <ol class="dash-steps">
                 <li class="dash-step is-active"><span class="dash-step-num">1</span>Plan the screens</li>
                 <li class="dash-step"><span class="dash-step-num">2</span>Design components</li>
@@ -189,12 +201,22 @@
                 <li class="dash-step"><span class="dash-step-num">4</span>Run 48 checks</li>
                 <li class="dash-step"><span class="dash-step-num">5</span>Ship a preview</li>
               </ol>
+            </div>
+
+            <!-- Right main browser mockup -->
+            <div class="dash" aria-hidden="true">
+              <div class="dash-bar">
+                <span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span>
+                <span class="dash-url">your-next-app.dev</span>
+                <span class="dash-live"><span class="live-dot"></span>Live</span>
+              </div>
               <div class="dash-main">
-                <p class="dash-greet"><span id="greeting">Good morning</span>, Amzad</p>
-                <p class="dash-sub">Your week at a glance</p>
-                <div class="dash-chip dash-chip--top">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  New booking received
+                <div class="dash-head-row">
+                  <div>
+                    <p class="dash-greet"><span id="greeting">Good morning</span>, Amzad</p>
+                    <p class="dash-sub">Your week at a glance</p>
+                  </div>
+                  <span class="dash-chip">New booking</span>
                 </div>
                 <div class="dash-stats">
                   <div class="dash-stat">
@@ -213,24 +235,36 @@
                     <span class="dash-stat-delta">30 days</span>
                   </div>
                 </div>
-                <div class="dash-chart">
-                  <span style="--h:38%"></span><span style="--h:55%"></span><span style="--h:44%"></span>
-                  <span style="--h:70%"></span><span style="--h:62%"></span><span style="--h:84%"></span>
-                  <span style="--h:76%"></span><span style="--h:92%"></span><span style="--h:68%"></span>
-                  <span style="--h:100%"></span><span style="--h:88%"></span><span style="--h:96%"></span>
-                </div>
                 <p class="dash-chart-label">Bookings this week</p>
+                <div class="dash-wave">
+                  <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="dashWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#5b3df5" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#5b3df5" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="wave-fill" d="M0,96 C60,88 100,44 160,52 C220,60 270,84 330,66 C390,48 430,22 490,34 C540,44 570,26 600,20 L600,120 L0,120 Z" fill="url(#dashWaveGrad)"/>
+                    <path class="wave-line" d="M0,96 C60,88 100,44 160,52 C220,60 270,84 330,66 C390,48 430,22 490,34 C540,44 570,26 600,20" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="dash-status">
+                <span class="dash-progress"></span>
+                <div class="dash-roles">
+                  <span class="dash-role is-active">Planner</span>
+                  <span class="dash-role">Designer</span>
+                  <span class="dash-role">Builder</span>
+                  <span class="dash-role">Tester</span>
+                </div>
+                <p class="dash-status-text"><span class="live-dot"></span><span id="dashStatus">Planning the screens</span></p>
               </div>
             </div>
-            <div class="dash-status" aria-hidden="true">
-              <span class="dash-progress"></span>
-              <div class="dash-roles">
-                <span class="dash-role is-active">Planner</span>
-                <span class="dash-role">Designer</span>
-                <span class="dash-role">Builder</span>
-                <span class="dash-role">Tester</span>
-              </div>
-              <p class="dash-status-text"><span class="live-dot"></span><span id="dashStatus">Planning the screens</span></p>
+
+            <!-- Animated floating role cursor (follows cycling phases) -->
+            <div class="float-cursor" id="floatCursor" aria-hidden="true">
+              <svg class="cursor-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.2 1.8L10 21 4 2z"/></svg>
+              <span class="cursor-tag" id="floatCursorLabel">Tester</span>
             </div>
           </div>
         </div>
@@ -266,66 +300,68 @@
         </div>
 
         <div class="service-grid">
-          <article class="service-card spotlight-card reveal">
+          <article class="service-card service-card--lavender spotlight-card reveal">
             <div class="service-visual visual-app" aria-hidden="true">
-              <span class="visual-url">app.yourproduct.com</span>
-              <span class="visual-rows"><span>Orders <strong>1,284</strong></span><span>Revenue <strong>$48k</strong></span></span>
-              <code>api.ship()</code>
+              <div class="visual-mini-win">
+                <span class="visual-url">app.yourproduct.com</span>
+                <span class="visual-rows"><span>Orders <strong>1,284</strong></span><span>Revenue <strong>$48k</strong></span></span>
+                <svg class="visual-spark" viewBox="0 0 180 34" preserveAspectRatio="none"><path d="M0,26 C35,24 55,10 90,14 C125,18 145,6 180,8" fill="none" stroke="#5b3df5" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="visual-badge-dark">api.ship()</span>
             </div>
-            <h3>Web development</h3>
-            <p>Fast, dependable websites and web products, built around how your business works.</p>
-            <ul class="tag-list">
-              <li>PHP</li><li>Node.js</li><li>Vite</li><li>APIs</li>
-            </ul>
-            <a class="card-link" href="#contact">Start a build <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+            <div class="service-card-body">
+              <h3>Web development</h3>
+              <p>Fast, dependable websites and web products, built around how your business works.</p>
+              <ul class="tag-list">
+                <li>PHP</li><li>Laravel</li><li>Node.js</li><li>APIs</li>
+              </ul>
+              <a class="card-link" href="#contact">Start a build <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+            </div>
           </article>
 
-          <article class="service-card spotlight-card reveal" style="--d:.05s">
+          <article class="service-card service-card--mint spotlight-card reveal" style="--d:.05s">
             <div class="service-visual visual-design" aria-hidden="true">
-              <span class="visual-aa">Aa</span>
-              <span class="visual-meta">Display 600<br>Button / primary</span>
+              <div class="visual-design-card">
+                <span class="visual-aa">Aa</span>
+                <span class="visual-swatches"><i></i><i></i><i></i><i></i></span>
+              </div>
               <span class="visual-btn">Book a call</span>
+              <span class="visual-cursor-pill">Designer</span>
             </div>
-            <h3>Design &amp; UI/UX</h3>
-            <p>Interfaces that feel like you: clear to use, consistent, and designed in the browser.</p>
-            <ul class="tag-list">
-              <li>UI/UX</li><li>Tailwind CSS</li><li>Prototypes</li>
-            </ul>
-            <a class="card-link" href="#contact">Start a design <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+            <div class="service-card-body">
+              <h3>Design &amp; UI/UX</h3>
+              <p>Interfaces that feel like you: clear to use, consistent, and designed in the browser.</p>
+              <ul class="tag-list">
+                <li>UI/UX</li><li>Tailwind CSS</li><li>Prototypes</li>
+              </ul>
+              <a class="card-link" href="#contact">Start a design <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+            </div>
           </article>
 
-          <article class="service-card spotlight-card reveal" style="--d:.1s">
+          <article class="service-card service-card--peach spotlight-card reveal" style="--d:.1s">
             <div class="service-visual visual-commerce" aria-hidden="true">
-              <span class="visual-tile"></span><span class="visual-tile"></span><span class="visual-tile"></span>
+              <span class="visual-stock-badge">Available</span>
+              <div class="visual-tiles">
+                <span class="visual-tile"></span><span class="visual-tile"></span><span class="visual-tile"></span>
+              </div>
             </div>
-            <h3>CMS &amp; commerce</h3>
-            <p>Stores and sites your team can actually run. Less admin, more selling.</p>
-            <ul class="tag-list">
-              <li>WordPress</li><li>WooCommerce</li><li>Shopify</li>
-            </ul>
-            <a class="card-link" href="#contact">Start a store <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+            <div class="service-card-body">
+              <h3>CMS &amp; commerce</h3>
+              <p>Stores and sites your team can actually run. Less admin, more selling.</p>
+              <ul class="tag-list">
+                <li>WordPress</li><li>WooCommerce</li><li>Shopify</li>
+              </ul>
+              <a class="card-link" href="#contact">Start a store <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+            </div>
           </article>
         </div>
 
-        <div class="service-banner reveal">
-          <div class="service-banner-cell">
-            <p class="banner-eyebrow">Already have a site?</p>
-            <h3>Optimization &amp; automation</h3>
-            <p>We make slow things fast and repetitive work automatic.</p>
-            <ul class="tag-list">
-              <li>Performance</li><li>Automation</li><li>Maintenance</li>
-            </ul>
-            <a class="card-link" href="#contact">Speed up my site <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <div class="service-strip reveal">
+          <div class="service-strip-text">
+            <span class="service-strip-dot" aria-hidden="true"></span>
+            <p><strong>Already have a site?</strong> We make slow things fast and repetitive work automatic — plus native Android apps in Kotlin.</p>
           </div>
-          <div class="service-banner-cell">
-            <p class="banner-eyebrow">New app idea?</p>
-            <h3>Android applications</h3>
-            <p>Native Android apps with Kotlin, from idea to Play Store—built by the same senior team that ships your website.</p>
-            <ul class="tag-list">
-              <li>Android</li><li>Kotlin</li><li>Mobile UI</li>
-            </ul>
-            <a class="card-link" href="#contact">Build my app <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-          </div>
+          <a class="card-link" href="#contact">Optimization &amp; automation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
       </div>
     </section>
@@ -494,6 +530,23 @@
           <p class="eyebrow reveal">How we get there</p>
           <h2 id="process-title" class="reveal" style="--d:.05s">Small steps. <em>Higher ambitions.</em></h2>
           <p class="section-lead reveal" style="--d:.1s">A shared direction. Thoughtful progress. From the first conversation to your next big milestone.</p>
+        </div>
+
+        <div class="process-ridge reveal" aria-hidden="true">
+          <svg viewBox="0 0 1200 180" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ridgeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5b3df5" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#5b3df5" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="ridge-fill" d="M0,165 L120,148 L220,136 L340,118 L460,104 L570,84 L690,68 L800,50 L920,24 L1030,48 L1120,62 L1200,72 L1200,180 L0,180 Z" fill="url(#ridgeGrad)"/>
+            <path class="ridge-line" d="M0,165 L120,148 L220,136 L340,118 L460,104 L570,84 L690,68 L800,50 L920,24 L1030,48 L1120,62 L1200,72" fill="none" stroke="#8b77f8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="150" cy="144" r="5" fill="#5b3df5"/>
+            <circle cx="420" cy="108" r="5" fill="#5b3df5"/>
+            <circle cx="690" cy="68" r="5" fill="#5b3df5"/>
+            <circle cx="920" cy="24" r="6.5" fill="#5b3df5"/>
+          </svg>
         </div>
 
         <ol class="process-grid">
@@ -710,7 +763,7 @@
           <p class="section-lead reveal" style="--d:.1s">Tell us what you&rsquo;re thinking. We&rsquo;ll help with what comes next.</p>
           <div class="cta-row reveal" style="--d:.15s">
             <a class="btn btn-primary" href="#brief">Let&rsquo;s build something <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            <a class="btn btn-ghost" href="mailto:hello@sm-it-craft.com">hello@sm-it-craft.com</a>
+            <a class="btn btn-ghost" href="mailto:amzad2ev@gmail.com">amzad2ev@gmail.com</a>
           </div>
           <p class="cta-note reveal" style="--d:.2s">Reply within one working day · No sales script · Free written plan</p>
         </div>
@@ -745,7 +798,7 @@
             <ul class="contact-details">
               <li>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                <a href="mailto:hello@sm-it-craft.com">hello@sm-it-craft.com</a>
+                <a href="mailto:amzad2ev@gmail.com">amzad2ev@gmail.com</a>
               </li>
               <li>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -759,7 +812,10 @@
           </div>
 
           <div class="contact-form-wrap reveal" style="--d:.1s">
-          <form class="contact-form" id="contactForm" novalidate>
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="6e0791c1-42f3-4d2f-bf81-e19cb2674155">
+            <input type="hidden" name="subject" value="New project brief — SM-IT-Craft">
+            <input type="hidden" name="from_name" value="SM-IT-Craft Website">
             <div class="field">
               <label for="fName">Your name</label>
               <input type="text" id="fName" name="name" autocomplete="name" required minlength="2" aria-describedby="fNameError">
@@ -798,9 +854,10 @@
               <input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off">
             </div>
 
-            <button class="btn btn-primary btn-block" type="submit">Send project brief
+            <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Send project brief
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
+            <p class="field-error" id="formError" role="alert" hidden></p>
             <p class="form-note">No spam, no newsletter unless you ask. Your details stay with us.</p>
           </form>
 
@@ -809,7 +866,7 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
             <h3>Thanks, <span id="successName">friend</span>.</h3>
-            <p>Your brief is in. We will reply within one business day with next steps. Talk soon.</p>
+            <p>Your brief has been sent successfully. We will reply within one working day with next steps. Talk soon.</p>
             <button class="btn btn-ghost" type="button" id="sendAnother">Send another brief</button>
           </div>
           </div>
@@ -845,7 +902,7 @@
               </a>
             </li>
             <li>
-              <a href="mailto:hello@sm-it-craft.com" aria-label="Email SM-IT-Craft">
+              <a href="mailto:amzad2ev@gmail.com" aria-label="Email SM-IT-Craft">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
               </a>
             </li>

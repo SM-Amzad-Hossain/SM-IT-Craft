@@ -113,20 +113,33 @@
         }, { rootMargin: '-40% 0px -55% 0px' });
         sections.forEach((s) => navIO.observe(s));
     }
-    const dash = document.querySelector('.dash');
-    if (dash && !prefersReduced) {
-        dash.addEventListener('pointermove', (e) => {
+    const showcaseFrame = document.getElementById('showcaseFrame');
+    if (showcaseFrame && !prefersReduced) {
+        showcaseFrame.addEventListener('pointermove', (e) => {
             if (e.pointerType !== 'mouse')
                 return;
-            const rect = dash.getBoundingClientRect();
+            const rect = showcaseFrame.getBoundingClientRect();
             const px = (e.clientX - rect.left) / rect.width - 0.5;
             const py = (e.clientY - rect.top) / rect.height - 0.5;
-            dash.style.setProperty('--tilt-x', `${(-py * 5).toFixed(2)}deg`);
-            dash.style.setProperty('--tilt-y', `${(px * 6).toFixed(2)}deg`);
+            showcaseFrame.style.setProperty('--tilt-x', `${(-py * 3.5).toFixed(2)}deg`);
+            showcaseFrame.style.setProperty('--tilt-y', `${(px * 4.5).toFixed(2)}deg`);
         });
-        dash.addEventListener('pointerleave', () => {
-            dash.style.setProperty('--tilt-x', '0deg');
-            dash.style.setProperty('--tilt-y', '0deg');
+        showcaseFrame.addEventListener('pointerleave', () => {
+            showcaseFrame.style.setProperty('--tilt-x', '0deg');
+            showcaseFrame.style.setProperty('--tilt-y', '0deg');
+        });
+    }
+    const heroSection = document.querySelector('.hero');
+    const heroGlow = document.getElementById('heroGlow');
+    if (heroSection && heroGlow && !prefersReduced) {
+        heroSection.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse')
+                return;
+            const rect = heroSection.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            heroGlow.style.setProperty('--gx', `${x.toFixed(1)}%`);
+            heroGlow.style.setProperty('--gy', `${y.toFixed(1)}%`);
         });
     }
     const spotlightCards = document.querySelectorAll('.spotlight-card');
@@ -233,13 +246,15 @@
     const dashStatus = document.getElementById('dashStatus');
     const dashSteps = document.querySelectorAll('.dash-step');
     const dashRoles = document.querySelectorAll('.dash-role');
+    const floatCursor = document.getElementById('floatCursor');
+    const floatCursorLabel = document.getElementById('floatCursorLabel');
     if (dashStatus && !prefersReduced && dashSteps.length) {
         const phases = [
-            { text: 'Planning the screens', role: 0 },
-            { text: 'Designing the components', role: 1 },
-            { text: 'Building the UI and API', role: 2 },
-            { text: 'Running 48 checks', role: 3 },
-            { text: 'Preview is live', role: 3 },
+            { text: 'Planning the screens', role: 0, label: 'Planner', color: '#5236e2', x: '16%', y: '34%' },
+            { text: 'Designing the components', role: 1, label: 'Designer', color: '#d97706', x: '78%', y: '28%' },
+            { text: 'Building the UI and API', role: 2, label: 'Builder', color: '#2563eb', x: '58%', y: '58%' },
+            { text: 'Running 48 checks', role: 3, label: 'Tester', color: '#16a34a', x: '44%', y: '52%' },
+            { text: 'Preview is live', role: 3, label: 'Live', color: '#16a34a', x: '86%', y: '72%' },
         ];
         let phase = 0;
         window.setInterval(() => {
@@ -250,6 +265,13 @@
             dashStatus.textContent = current.text;
             dashSteps.forEach((step, i) => step.classList.toggle('is-active', i === phase));
             dashRoles.forEach((role, i) => role.classList.toggle('is-active', i === current.role));
+            if (floatCursor && floatCursorLabel) {
+                floatCursor.style.setProperty('--cx', current.x);
+                floatCursor.style.setProperty('--cy', current.y);
+                floatCursor.style.color = current.color;
+                floatCursorLabel.style.setProperty('--cursor-bg', current.color);
+                floatCursorLabel.textContent = current.label;
+            }
         }, 2800);
     }
     const yearEl = document.getElementById('year');
@@ -261,9 +283,13 @@
         });
     }
     const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formError = document.getElementById('formError');
     const success = document.getElementById('formSuccess');
     const successName = document.getElementById('successName');
     const sendAnother = document.getElementById('sendAnother');
+    const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+    const WEB3FORMS_KEY = '6e0791c1-42f3-4d2f-bf81-e19cb2674155';
     const fields = {
         name: {
             el: document.getElementById('fName'),
@@ -334,8 +360,12 @@
         }
     }
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (formError) {
+                formError.textContent = '';
+                formError.hidden = true;
+            }
             if (honeypot && honeypot.value) {
                 showSuccess('friend');
                 return;
@@ -350,8 +380,45 @@
                 firstInvalid.focus();
                 return;
             }
-            const firstName = fields.name.el?.value.trim().split(' ')[0] || 'friend';
-            showSuccess(firstName);
+            const name = fields.name.el?.value.trim() || '';
+            const firstName = name.split(' ')[0] || 'friend';
+            const originalBtnHtml = submitBtn?.innerHTML ?? '';
+            const formData = new FormData(form);
+            formData.set('access_key', WEB3FORMS_KEY);
+            formData.delete('website');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending…';
+            }
+            try {
+                const response = await fetch(WEB3FORMS_URL, {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = (await response.json());
+                if (response.ok && data.success) {
+                    form.reset();
+                    showSuccess(firstName);
+                }
+                else {
+                    if (formError) {
+                        formError.textContent = data.message || 'Could not send message. Please try again.';
+                        formError.hidden = false;
+                    }
+                }
+            }
+            catch {
+                if (formError) {
+                    formError.textContent = 'Something went wrong. Please check your connection and try again.';
+                    formError.hidden = false;
+                }
+            }
+            finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
         });
     }
     if (sendAnother) {
