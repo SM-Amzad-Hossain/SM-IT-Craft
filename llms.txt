@@ -1,0 +1,39 @@
+# SM-IT-Craft
+
+> A small senior studio building PHP, WordPress, WooCommerce and Shopify websites, e-commerce stores, and Android applications for teams that have outgrown spreadsheets and plugins. Independent since 2021, working remotely worldwide.
+
+## About
+
+SM-IT-Craft is a four-person team of senior designers and engineers: Nurul Anam (Founder & Lead Engineer), Md. Rasheduzzaman (Senior Commerce Engineer), Md. Omar Faruk (Lead UI/UX Designer), and Md. Amzad Hossain (Senior Frontend Engineer).
+
+## Services
+
+- Web development: React, Laravel, APIs
+- Design & UI/UX: interfaces, design systems, prototypes
+- CMS & commerce: WordPress, WooCommerce, Shopify
+- Optimization & automation: performance, SEO, automation
+
+## Selected work
+
+- ODC Glass: product catalogue site with quote-request drawing uploads (architectural glazing)
+- PLC Ultima: lead management web app with one-click form-to-PDF
+- The Third Estate Research: research recruitment platform with applicant matching and budget splitting
+
+## Open source
+
+- AI Crawler Monitor (WordPress plugin)
+- exit-intent (npm package)
+- form-guard (npm package)
+- LLMs.txt Builder (WordPress plugin)
+- Rasterpress (browser tool)
+- Handloft (web app)
+
+## Process
+
+Discover (written scope and estimate first) → Design (browser prototypes) → Build (short cycles, staging previews) → Launch & care (30 days of aftercare included).
+
+## Contact
+
+- Email: hello@sm-it-craft.com
+- Location: Dhaka, Bangladesh, working worldwide
+- Replies within one business day
