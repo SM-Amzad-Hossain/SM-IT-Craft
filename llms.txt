@@ -1,6 +1,6 @@
 # SM-IT-Craft
 
-> A small senior studio building fast websites, custom web apps, and WordPress stores for teams that have outgrown spreadsheets and plugins. Independent since 2021, working remotely worldwide.
+> A small senior studio building PHP, WordPress, WooCommerce and Shopify websites, e-commerce stores, and Android applications for teams that have outgrown spreadsheets and plugins. Independent since 2021, working remotely worldwide.
 
 ## About
 

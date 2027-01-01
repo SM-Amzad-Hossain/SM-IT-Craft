@@ -1,6 +1,6 @@
 # SM-IT-Craft
 
-A small senior studio building fast websites, custom web apps, and WordPress stores. This repository is the studio website: a single-page, dependency-free static site modeled on the structure of [obliquecode.com](https://obliquecode.com/).
+A small senior studio building PHP, WordPress, WooCommerce and Shopify websites, e-commerce stores, and Android applications. This repository is the studio website: a single-page, dependency-free static site modeled on the structure of [obliquecode.com](https://obliquecode.com/).
 
 ## Stack
 
