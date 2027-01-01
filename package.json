@@ -1,0 +1,19 @@
+{
+  "name": "sm-it-craft-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SM-IT-Craft studio website built with Tailwind CSS and TypeScript.",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o css/style.css",
+    "build:ts": "tsc",
+    "build": "npm run build:css && npm run build:ts",
+    "watch:css": "tailwindcss -i src/input.css -o css/style.css --watch",
+    "watch:ts": "tsc --watch",
+    "test": "python tests/run_tests.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.0"
+  }
+}

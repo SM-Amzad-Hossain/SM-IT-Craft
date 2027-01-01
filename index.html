@@ -111,26 +111,33 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ Header (obliquecode.com layout: utility strip + nav row) ============ -->
+  <!-- ============ Header (obliquecode.com layout: collapsible utility strip + animated nav row) ============ -->
   <header class="site-header" id="siteHeader">
-    <div class="container header-top">
-      <a class="brand" href="#top" aria-label="SM-IT-Craft — home">
-        <img class="brand-logo" src="assets/logo-mark.png" alt="" width="220" height="169">
-        <span class="brand-name">SM-IT-Craft</span>
-      </a>
-      <div class="header-utility">
-        <a class="header-email" href="mailto:hello@sm-it-craft.com">hello@sm-it-craft.com</a>
-        <span class="header-status"><span class="live-dot" aria-hidden="true"></span>Fully remote. Building everywhere.</span>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
-          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+    <div class="header-top-wrap">
+      <div class="container header-top">
+        <a class="brand" href="#top" aria-label="SM-IT-Craft — home">
+          <img class="brand-logo" src="assets/logo-mark.png" alt="" width="220" height="169">
+          <span class="brand-name">SM-IT-Craft</span>
+        </a>
+        <div class="header-utility">
+          <a class="header-email" href="mailto:hello@sm-it-craft.com">hello@sm-it-craft.com</a>
+          <span class="header-status"><span class="live-dot" aria-hidden="true"></span>Fully remote. Building everywhere.</span>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+            <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <div class="container header-main">
+      <a class="brand brand-compact" href="#top" aria-label="SM-IT-Craft — home">
+        <img class="brand-logo" src="assets/logo-mark.png" alt="" width="220" height="169">
+        <span class="brand-name">SM-IT-Craft</span>
+      </a>
       <nav class="site-nav" id="siteNav" aria-label="Primary">
         <ul class="nav-list">
+          <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
           <li><a class="nav-link" href="#services">Services</a></li>
           <li><a class="nav-link" href="#work">Work</a></li>
           <li><a class="nav-link" href="#lab">Open Source</a></li>
@@ -140,6 +147,10 @@
         </ul>
       </nav>
       <a class="btn btn-primary header-cta" href="#contact">Start a project</a>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress-bar"></span>
     </div>
   </header>
 
@@ -212,6 +223,7 @@
               </div>
             </div>
             <div class="dash-status" aria-hidden="true">
+              <span class="dash-progress"></span>
               <div class="dash-roles">
                 <span class="dash-role is-active">Planner</span>
                 <span class="dash-role">Designer</span>
@@ -254,7 +266,7 @@
         </div>
 
         <div class="service-grid">
-          <article class="service-card reveal">
+          <article class="service-card spotlight-card reveal">
             <div class="service-visual visual-app" aria-hidden="true">
               <span class="visual-url">app.yourproduct.com</span>
               <span class="visual-rows"><span>Orders <strong>1,284</strong></span><span>Revenue <strong>$48k</strong></span></span>
@@ -268,7 +280,7 @@
             <a class="card-link" href="#contact">Start a build <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
           </article>
 
-          <article class="service-card reveal" style="--d:.05s">
+          <article class="service-card spotlight-card reveal" style="--d:.05s">
             <div class="service-visual visual-design" aria-hidden="true">
               <span class="visual-aa">Aa</span>
               <span class="visual-meta">Display 600<br>Button / primary</span>
@@ -282,7 +294,7 @@
             <a class="card-link" href="#contact">Start a design <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
           </article>
 
-          <article class="service-card reveal" style="--d:.1s">
+          <article class="service-card spotlight-card reveal" style="--d:.1s">
             <div class="service-visual visual-commerce" aria-hidden="true">
               <span class="visual-tile"></span><span class="visual-tile"></span><span class="visual-tile"></span>
             </div>
@@ -331,7 +343,7 @@
         </div>
 
         <div class="work-grid">
-          <article class="work-card reveal">
+          <article class="work-card spotlight-card reveal">
             <div class="work-visual work-visual--glass" role="img" aria-label="Mockup of the ODC Glass product catalogue website">
               <div class="mock-window" aria-hidden="true">
                 <div class="mock-bar"><span></span><span></span><span></span></div>
@@ -352,7 +364,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" style="--d:.05s">
+          <article class="work-card spotlight-card reveal" style="--d:.05s">
             <div class="work-visual work-visual--plc" role="img" aria-label="Mockup of the PLC Ultima lead management app">
               <div class="mock-window" aria-hidden="true">
                 <div class="mock-bar"><span></span><span></span><span></span></div>
@@ -375,7 +387,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" style="--d:.1s">
+          <article class="work-card spotlight-card reveal" style="--d:.1s">
             <div class="work-visual work-visual--estate" role="img" aria-label="Mockup of the Third Estate Research matching platform">
               <div class="mock-window" aria-hidden="true">
                 <div class="mock-bar"><span></span><span></span><span></span></div>
@@ -523,25 +535,25 @@
         </div>
 
         <ul class="team-grid">
-          <li class="team-card reveal">
+          <li class="team-card spotlight-card reveal">
             <span class="team-index" aria-hidden="true">01</span>
             <span class="team-avatar-wrap"><span class="team-avatar" aria-hidden="true">NA</span><svg class="team-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></svg></span>
             <h3>Nurul Anam</h3>
             <p>Founder &amp; Lead Engineer</p>
           </li>
-          <li class="team-card reveal" style="--d:.05s">
+          <li class="team-card spotlight-card reveal" style="--d:.05s">
             <span class="team-index" aria-hidden="true">02</span>
             <span class="team-avatar-wrap"><span class="team-avatar" aria-hidden="true">MR</span><svg class="team-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></svg></span>
             <h3>Md. Rasheduzzaman</h3>
             <p>Senior Commerce Engineer</p>
           </li>
-          <li class="team-card reveal" style="--d:.1s">
+          <li class="team-card spotlight-card reveal" style="--d:.1s">
             <span class="team-index" aria-hidden="true">03</span>
             <span class="team-avatar-wrap"><span class="team-avatar" aria-hidden="true">MO</span><svg class="team-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></svg></span>
             <h3>Md. Omar Faruk</h3>
             <p>Lead UI/UX Designer</p>
           </li>
-          <li class="team-card reveal" style="--d:.15s">
+          <li class="team-card spotlight-card reveal" style="--d:.15s">
             <span class="team-index" aria-hidden="true">04</span>
             <span class="team-avatar-wrap"><span class="team-avatar" aria-hidden="true">MA</span><svg class="team-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></svg></span>
             <h3>Md. Amzad Hossain</h3>
@@ -570,7 +582,7 @@
         </div>
 
         <div class="journal-grid">
-          <article class="journal-card reveal">
+          <article class="journal-card spotlight-card reveal">
             <div class="journal-cover journal-cover--a" aria-hidden="true"><span>llms.txt</span></div>
             <div class="journal-body">
               <p class="journal-meta"><span class="chip">Launches</span><time datetime="2026-12-21">December 21, 2026</time></p>
@@ -580,7 +592,7 @@
             </div>
           </article>
 
-          <article class="journal-card reveal" style="--d:.05s">
+          <article class="journal-card spotlight-card reveal" style="--d:.05s">
             <div class="journal-cover journal-cover--b" aria-hidden="true"><span>AI</span></div>
             <div class="journal-body">
               <p class="journal-meta"><span class="chip">Perspective</span><time datetime="2026-12-16">December 16, 2026</time></p>
@@ -590,7 +602,7 @@
             </div>
           </article>
 
-          <article class="journal-card reveal" style="--d:.1s">
+          <article class="journal-card spotlight-card reveal" style="--d:.1s">
             <div class="journal-cover journal-cover--c" aria-hidden="true"><span>PHP</span></div>
             <div class="journal-body">
               <p class="journal-meta"><span class="chip">Perspective</span><time datetime="2026-12-03">December 3, 2026</time></p>
@@ -600,7 +612,7 @@
             </div>
           </article>
 
-          <article class="journal-card reveal" style="--d:.15s">
+          <article class="journal-card spotlight-card reveal" style="--d:.15s">
             <div class="journal-cover journal-cover--d" aria-hidden="true"><span>WP</span></div>
             <div class="journal-body">
               <p class="journal-meta"><span class="chip">Launches</span><time datetime="2026-12-03">December 3, 2026</time></p>
