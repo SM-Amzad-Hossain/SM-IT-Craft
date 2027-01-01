@@ -32,7 +32,8 @@ def read(p):
 
 # ---------------------------------------------------------------- files
 print("\n[Files]")
-for f in ["index.html", "css/style.css", "js/main.js", "favicon.svg",
+for f in ["index.html", "css/style.css", "js/main.js", "favicon.png",
+          "assets/logo.png", "assets/logo-mark.png",
           "robots.txt", "sitemap.xml", "llms.txt", "_headers"]:
     check(f"exists: {f}", (ROOT / f).exists())
 
@@ -206,7 +207,13 @@ for name, fg, bg in pairs:
 
 # ---------------------------------------------------------------- performance
 print("\n[Performance]")
-check("no <img> tags (CSS/SVG visuals only)", "<img" not in html)
+imgs = re.findall(r"<img[^>]*>", html)
+check("only brand logos use <img> (visuals are CSS/SVG)",
+      all('src="assets/logo' in tag for tag in imgs))
+check("all <img> tags have alt attributes", all("alt=" in tag for tag in imgs))
+check("logo images are lazy-safe size (<200KB each)",
+      all((ROOT / p).stat().st_size < 200 * 1024
+          for p in ["assets/logo.png", "assets/logo-mark.png"]))
 check("script deferred", '<script src="js/main.js" defer>' in html)
 check("fonts display=swap", "display=swap" in html)
 check("font preconnect", 'rel="preconnect" href="https://fonts.googleapis.com"' in html)
