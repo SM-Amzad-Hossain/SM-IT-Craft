@@ -235,15 +235,24 @@ interface EventTimingEntry extends PerformanceEntry {
     statValues.forEach((el) => statIO.observe(el));
   }
 
-  /* ---------- FAQ accordion ---------- */
-  document.querySelectorAll<HTMLButtonElement>('.faq-btn').forEach((btn) => {
+  /* ---------- FAQ accordion (single open) ---------- */
+  const faqButtons = document.querySelectorAll<HTMLButtonElement>('.faq-btn');
+  faqButtons.forEach((btn) => {
     const controls = btn.getAttribute('aria-controls');
     const panel = controls ? document.getElementById(controls) : null;
     if (!panel) return;
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      panel.hidden = open;
+      faqButtons.forEach((other) => {
+        const otherId = other.getAttribute('aria-controls');
+        const otherPanel = otherId ? document.getElementById(otherId) : null;
+        other.setAttribute('aria-expanded', 'false');
+        if (otherPanel) otherPanel.hidden = true;
+      });
+      if (!open) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+      }
     });
   });
 
@@ -347,6 +356,125 @@ interface EventTimingEntry extends PerformanceEntry {
     consentYes?.addEventListener('click', () => closeConsent('accepted'));
     document.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !consentPopup.hidden) closeConsent('declined');
+    });
+  }
+
+  /* ---------- Scroll-driven sticky Ascent Mountain Process ---------- */
+  const ascentSection = document.getElementById('process');
+  const ascentSteps = document.querySelectorAll<HTMLElement>('.ascent-step');
+  const ascentStops = document.querySelectorAll<HTMLElement>('.ascent-stop');
+  const ascentGuides = document.querySelectorAll<SVGGElement>('.ascent-guides');
+  const ascentRouteRect = document.getElementById('ascentRouteRect');
+  const ascentRoutePath = document.querySelector<SVGPathElement>('.ascent-route');
+  const ascentClimber = document.getElementById('ascentClimber');
+  const ASCENT_COORDS = [
+    { x: 150, frac: 0, left: 12.5, top: 76.55 },
+    { x: 450, frac: 0.333, left: 37.5, top: 57.24 },
+    { x: 750, frac: 0.666, left: 62.5, top: 35.86 },
+    { x: 1050, frac: 1, left: 87.5, top: 15.52 },
+  ];
+
+  let routeLen = 0;
+  if (ascentRoutePath && typeof ascentRoutePath.getTotalLength === 'function') {
+    routeLen = ascentRoutePath.getTotalLength();
+    ascentRoutePath.style.strokeDasharray = `${routeLen}`;
+    ascentRoutePath.style.strokeDashoffset = `${routeLen}`;
+    ascentRouteRect?.setAttribute('width', '1200');
+  }
+
+  function applyAscentProgress(p: number): void {
+    const clamped = Math.min(1, Math.max(0, p));
+    const idx = clamped < 0.25 ? 0 : clamped < 0.58 ? 1 : clamped < 0.88 ? 2 : 3;
+
+    ascentSteps.forEach((step, i) => {
+      const active = i === idx;
+      step.classList.toggle('is-active', active);
+      step.classList.toggle('is-reached', i <= idx);
+      step.querySelector('button')?.setAttribute('aria-pressed', String(active));
+    });
+    ascentStops.forEach((stop, i) => {
+      stop.classList.toggle('is-reached', clamped >= ASCENT_COORDS[i].frac - 0.04);
+      stop.classList.toggle('is-active', i === idx);
+    });
+    ascentGuides.forEach((guide, i) => guide.setAttribute('data-reached', String(clamped >= ASCENT_COORDS[i].frac - 0.04)));
+
+    if (ascentRoutePath && routeLen > 0) {
+      ascentRoutePath.style.strokeDashoffset = `${(routeLen * (1 - clamped)).toFixed(1)}`;
+      if (ascentClimber && typeof ascentRoutePath.getPointAtLength === 'function') {
+        const pt = ascentRoutePath.getPointAtLength(routeLen * clamped);
+        ascentClimber.style.left = `${((pt.x / 1200) * 100).toFixed(2)}%`;
+        ascentClimber.style.top = `${((pt.y / 290) * 100).toFixed(2)}%`;
+      }
+    }
+  }
+
+  let ascentRaf = 0;
+  function updateAscentOnScroll(): void {
+    ascentRaf = 0;
+    if (!ascentSection || window.innerWidth <= 900 || prefersReduced) return;
+    const rect = ascentSection.getBoundingClientRect();
+    const scrollable = Math.max(1, ascentSection.offsetHeight - window.innerHeight * 0.88);
+    const passed = -rect.top + 88;
+    applyAscentProgress(passed / scrollable);
+  }
+
+  if (ascentSteps.length) {
+    ascentSteps.forEach((step, i) => {
+      step.addEventListener('click', () => applyAscentProgress(ASCENT_COORDS[i].frac));
+    });
+    ascentStops.forEach((stop, i) => {
+      stop.addEventListener('click', () => applyAscentProgress(ASCENT_COORDS[i].frac));
+    });
+    if (!prefersReduced) {
+      window.addEventListener('scroll', () => {
+        if (!ascentRaf) ascentRaf = window.requestAnimationFrame(updateAscentOnScroll);
+      }, { passive: true });
+      window.addEventListener('resize', updateAscentOnScroll, { passive: true });
+    }
+    applyAscentProgress(0);
+    updateAscentOnScroll();
+  }
+
+  /* ---------- Interactive footer dot-texture mouse glow + email copy + cookie choice ---------- */
+  const siteFooter = document.getElementById('siteFooter');
+  if (siteFooter && !prefersReduced) {
+    siteFooter.addEventListener('pointermove', (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = siteFooter.getBoundingClientRect();
+      siteFooter.style.setProperty('--dots-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+      siteFooter.style.setProperty('--dots-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+      siteFooter.classList.add('is-hover');
+    });
+    siteFooter.addEventListener('pointerleave', () => siteFooter.classList.remove('is-hover'));
+  }
+
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailStatus = document.getElementById('copyEmailStatus');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'amzad2ev@gmail.com';
+      const done = (): void => {
+        copyEmailBtn.classList.add('is-copied');
+        if (copyEmailStatus) copyEmailStatus.textContent = 'Email copied';
+        window.setTimeout(() => {
+          copyEmailBtn.classList.remove('is-copied');
+          if (copyEmailStatus) copyEmailStatus.textContent = '';
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(() => { fallbackCopy(email); done(); });
+      } else {
+        fallbackCopy(email);
+        done();
+      }
+    });
+  }
+
+  const cookieChoiceBtn = document.getElementById('cookieChoiceBtn');
+  if (cookieChoiceBtn && consentPopup) {
+    cookieChoiceBtn.addEventListener('click', () => {
+      consentPopup.hidden = false;
+      window.requestAnimationFrame(() => consentPopup.classList.add('is-visible'));
     });
   }
 
